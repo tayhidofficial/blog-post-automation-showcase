@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Post Automation — Hands-Free Automatic Blogging</title>
+<meta name="description" content="A fully automatic blogging system: trend research, writing, photos, quality audit, Blogger publishing and search-engine indexing. Live demo: LiveTrendInfo.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--green:#006A4E;--dark:#004D38;--gold:#F5B301;--ink:#0b1f18}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:#f4fbf7;overflow-x:hidden}
+  .hero{position:relative;text-align:center;color:#fff;padding:90px 20px 130px;
+    background:linear-gradient(135deg,#004D38 0%,#006A4E 45%,#00a36c 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0,50 C240,95 480,5 720,45 C960,85 1200,15 1440,55 L1440,90 L0,90 Z' fill='%23f4fbf7'/%3E%3C/svg%3E") no-repeat bottom/100% 100%}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+    padding:7px 18px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.4px}
+  .hero h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:22px 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+  .hero h1 .gold{color:var(--gold)}
+  .hero p{max-width:760px;margin:0 auto;font-size:clamp(16px,2.6vw,21px);line-height:1.6;opacity:.96}
+  .typing{margin:26px auto 4px;font-family:'Courier New',monospace;font-size:clamp(14px,2.4vw,19px);
+    color:#d8ffe9;min-height:26px;font-weight:700}
+  .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+  .btn{display:inline-block;padding:15px 32px;border-radius:999px;font-weight:800;font-size:17px;
+    text-decoration:none;transition:transform .18s,box-shadow .18s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-gold{background:linear-gradient(135deg,#ffd34d,#F5B301);color:#3a2a00;box-shadow:0 10px 28px rgba(245,179,1,.45)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.7)}
+  section{max-width:1120px;margin:0 auto;padding:64px 20px 10px}
+  h2{text-align:center;font-size:clamp(27px,4.6vw,40px);margin-bottom:12px}
+  h2 .green{color:var(--green)}
+  .sub{text-align:center;color:#47665a;max-width:720px;margin:0 auto 38px;font-size:17px;line-height:1.6}
+  .flow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center;margin-bottom:14px}
+  .step{background:#fff;border:2px solid #cdeadd;color:var(--dark);font-weight:800;
+    padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,77,56,.08)}
+  .arrow{color:var(--green);font-weight:900;font-size:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 12px 32px rgba(0,77,56,.10);
+    border-top:6px solid var(--green);transition:transform .18s}
+  .card:hover{transform:translateY(-5px)}
+  .card:nth-child(2){border-top-color:#F5B301}.card:nth-child(3){border-top-color:#1f6feb}
+  .card:nth-child(4){border-top-color:#e5534b}.card:nth-child(5){border-top-color:#8957e5}
+  .card:nth-child(6){border-top-color:#00a36c}.card:nth-child(7){border-top-color:#db61a2}
+  .card:nth-child(8){border-top-color:#f0883e}.card:nth-child(9){border-top-color:#39c5cf}
+  .icon{font-size:40px;margin-bottom:14px}
+  .card h3{font-size:20px;margin-bottom:9px}
+  .card p{color:#47665a;line-height:1.6;font-size:15.5px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+  .stat{background:linear-gradient(150deg,#006A4E,#004D38);color:#fff;border-radius:20px;padding:32px 18px;
+    box-shadow:0 14px 34px rgba(0,77,56,.28)}
+  .stat:nth-child(2){background:linear-gradient(150deg,#b97e00,#F5B301)}
+  .stat:nth-child(3){background:linear-gradient(150deg,#1f6feb,#0b3d91)}
+  .stat:nth-child(4){background:linear-gradient(150deg,#8957e5,#5a2ea6)}
+  .stat b{display:block;font-size:40px;margin-bottom:6px}
+  .demo{background:linear-gradient(135deg,#e8fff3,#fff7dd);border:2px solid #bfe8d2;border-radius:26px;
+    text-align:center;padding:52px 26px;box-shadow:0 16px 40px rgba(0,77,56,.12)}
+  .demo h3{font-size:clamp(25px,4.4vw,38px);margin-bottom:12px}
+  .demo p{color:#47665a;max-width:680px;margin:0 auto 28px;line-height:1.65;font-size:17px}
+  .btn-green{background:linear-gradient(135deg,#00a36c,#006A4E);color:#fff;box-shadow:0 10px 28px rgba(0,106,78,.4)}
+  .access{text-align:center;padding-bottom:70px}
+  .access p{color:#47665a;font-size:17px;line-height:1.65;max-width:640px;margin:0 auto 28px}
+  footer{background:linear-gradient(135deg,#004D38,#006A4E);color:#dff5ea;text-align:center;padding:44px 20px}
+  footer a{color:var(--gold);font-weight:800;text-decoration:none}
+  footer .small{opacity:.75;font-size:13.5px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">🟢 RUNNING LIVE · 24/7 AUTOMATION</span>
+  <h1>🤖 Blog Post<br><span class="gold">Automation</span></h1>
+  <p>Research, writing, photos, quality audit, publishing and search-engine
+     indexing — a complete blogging system that runs itself, hands-free.</p>
+  <div class="typing" id="typing"></div>
+  <div class="cta">
+    <a class="btn btn-gold" href="https://livetrendinfo.blogspot.com">▶ See Live Demo</a>
+    <a class="btn btn-ghost" href="https://tayhidofficial.github.io/">📩 Get Access</a>
+  </div>
+</header>
+
+<section>
+  <h2>How it <span class="green">works</span></h2>
+  <p class="sub">One automatic pipeline, from trending topic to indexed post.</p>
+  <div class="flow">
+    <span class="step">🔎 Trend</span><span class="arrow">→</span>
+    <span class="step">🚫 Filter</span><span class="arrow">→</span>
+    <span class="step">✍️ Writing</span><span class="arrow">→</span>
+    <span class="step">🖼️ Photos</span><span class="arrow">→</span>
+    <span class="step">🌐 Mirror</span><span class="arrow">→</span>
+    <span class="step">🎯 SEO</span><span class="arrow">→</span>
+    <span class="step">🛡️ Audit</span><span class="arrow">→</span>
+    <span class="step">📤 Publish</span><span class="arrow">→</span>
+    <span class="step">🔍 Indexing</span>
+  </div>
+</section>
+
+<section>
+  <h2>Everything, <span class="green">automatic</span></h2>
+  <p class="sub">Connect a Blogger website, switch auto-post on — the system does the rest.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🔎</div><h3>Trend Research</h3>
+      <p>Finds trending topics automatically — Bangladesh first, foreign topics in a set time window.</p></div>
+    <div class="card"><div class="icon">✍️</div><h3>Original Writing</h3>
+      <p>Detailed, paragraph-style articles with source credit. Always original, never copied.</p></div>
+    <div class="card"><div class="icon">🖼️</div><h3>Smart Photos</h3>
+      <p>A topic-relevant photo for every section, with layout, text wrap and SEO alt text.</p></div>
+    <div class="card"><div class="icon">🌐</div><h3>Bilingual Mirror</h3>
+      <p>Bangla primary with an exact English mirror of every post — same structure, same photos.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>Quality Gate</h3>
+      <p>Copyright, banned-topic, duplicate, photo and SEO audit. Fail the audit, no publish.</p></div>
+    <div class="card"><div class="icon">📤</div><h3>Scheduled Publishing</h3>
+      <p>A new post every 30–40 minutes, category by category, around the clock.</p></div>
+    <div class="card"><div class="icon">🔍</div><h3>Auto Indexing</h3>
+      <p>Every URL auto-submitted to search engines, with Indexed / Not yet tracking and retry until indexed.</p></div>
+    <div class="card"><div class="icon">💼</div><h3>Job Circulars</h3>
+      <p>A daily combined circular post from verified official sources, each linked to its notice.</p></div>
+    <div class="card"><div class="icon">👥</div><h3>Multi-Website</h3>
+      <p>Any Blogger website, each with its own rules, language and timing. Every account isolated.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="stats">
+    <div class="stat"><b>30–40 min</b>between posts</div>
+    <div class="stat"><b>24/7</b>always running</div>
+    <div class="stat"><b>2 languages</b>Bangla + English</div>
+    <div class="stat"><b>100%</b>hands-free</div>
+  </div>
+</section>
+
+<section>
+  <div class="demo">
+    <h3>🖥️ Live Demo — LiveTrendInfo</h3>
+    <p>A mixed-topic informative news portal in Bangla and English, powered
+       end-to-end by this automation. Every post there was researched, written,
+       illustrated, audited, published and index-submitted automatically.</p>
+    <a class="btn btn-green" href="https://livetrendinfo.blogspot.com">Visit LiveTrendInfo →</a>
+  </div>
+</section>
+
+<section class="access">
+  <h2>Want it for <span class="green">your website?</span></h2>
+  <p>Access to the automation is available on request. Contact the developer
+     through the portfolio site.</p>
+  <a class="btn btn-gold" href="https://tayhidofficial.github.io/">📩 Contact Developer</a>
+</section>
+
+<footer>
+  <div>Built by <a href="https://tayhidofficial.github.io/">Md Tayhid Hasan</a></div>
+  <div class="small">Showcase page — the production system source code is private.</div>
+</footer>
+
+<script>
+const lines=[
+  "A new post every 30-40 minutes, hands-free",
+  "Trend → writing → photos → audit → publish",
+  "Auto search-engine indexing, live tracking",
+  "Bangla + English mirror of every post"
+];
+const el=document.getElementById('typing');
+let li=0,ci=0,del=false;
+function tick(){
+  const s=lines[li];
+  el.textContent=s.slice(0,ci)+(del?'':'▌');
+  if(!del){ci++;if(ci>s.length){del=true;return setTimeout(tick,1600)}}
+  else{ci--;if(ci===0){del=false;li=(li+1)%lines.length}}
+  setTimeout(tick,del?26:58);
+}
+tick();
+</script>
+</body>
+</html>
