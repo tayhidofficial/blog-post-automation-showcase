@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" width="130" alt="Blog Post Automation logo"/>
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:006A4E,100:004D38&height=220&section=header&text=Blog%20Post%20Automation&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Research%20%C2%B7%20Writing%20%C2%B7%20Photos%20%C2%B7%20Audit%20%C2%B7%20Publishing%20%C2%B7%20Indexing&descAlignY=58&descSize=17" width="100%" alt="Blog Post Automation"/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2600&pause=900&color=006A4E&center=true&vCenter=true&width=720&lines=A+new+post+every+30-40+minutes%2C+hands-free;Trend+research+%E2%86%92+writing+%E2%86%92+photos+%E2%86%92+audit+%E2%86%92+publish;Auto+search-engine+indexing+with+live+tracking;Bangla+%2B+English+mirror+of+every+post" alt="Typing intro"/>
