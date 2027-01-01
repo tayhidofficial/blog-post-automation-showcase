@@ -62,6 +62,33 @@
   footer{background:linear-gradient(135deg,#004D38,#006A4E);color:#dff5ea;text-align:center;padding:44px 20px}
   footer a{color:var(--gold);font-weight:800;text-decoration:none}
   footer .small{opacity:.75;font-size:13.5px;margin-top:10px}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .shot{background:#0d2136;border-radius:18px;overflow:hidden;box-shadow:0 20px 46px rgba(0,40,30,.28);
+    border:1px solid #1d3d5c;color:#e6f2ff;text-align:left}
+  .shot-bar{background:#102a44;padding:11px 16px;display:flex;gap:7px;align-items:center;font-size:13px;color:#9fc3e8}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .shot-body{padding:20px}
+  .shot h4{color:#fff;font-size:18px;margin-bottom:14px}
+  .pill{display:inline-block;padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:800;margin:0 6px 8px 0}
+  .pill-on{background:#14532d;color:#4ade80;border:1px solid #22c55e}
+  .pill-blue{background:#123a63;color:#7cc4ff;border:1px solid #2f6fb3}
+  .mini-stats{display:flex;gap:10px;margin:14px 0}
+  .mini{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:13px;padding:13px 8px;text-align:center}
+  .mini b{display:block;font-size:25px}
+  .mini span{font-size:12px;color:#b9d4ee;font-weight:700}
+  .rowline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;
+    border-bottom:1px solid rgba(255,255,255,.09);font-size:13.5px}
+  .tag{flex:none;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:800}
+  .tag-ok{background:#14532d;color:#4ade80;border:1px solid #22c55e}
+  .tag-wait{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.55)}
+  .frame-wrap{border-radius:22px;overflow:hidden;box-shadow:0 22px 52px rgba(0,40,30,.3);
+    border:3px solid #bfe8d2;background:#fff}
+  .frame-bar{background:linear-gradient(135deg,#006A4E,#004D38);color:#fff;padding:13px 18px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+  .frame-bar a{color:#ffd34d;text-decoration:none}
+  iframe.demo-frame{width:100%;height:640px;border:0;display:block;background:#fff}
+  @media(max-width:640px){iframe.demo-frame{height:520px}}
 </style>
 </head>
 <body>
@@ -120,6 +147,49 @@
 </section>
 
 <section>
+  <h2>Inside the <span class="green">dashboard</span></h2>
+  <p class="sub">One panel to watch the whole system — posts, queue and indexing, live.</p>
+  <div class="shots">
+    <div class="shot">
+      <div class="shot-bar"><span class="dot" style="background:#e5534b"></span>
+        <span class="dot" style="background:#F5B301"></span>
+        <span class="dot" style="background:#22c55e"></span>&nbsp; Blog Post Automation · Home</div>
+      <div class="shot-body">
+        <h4>LiveTrendInfo — Dashboard</h4>
+        <span class="pill pill-on">● Auto Post ON</span>
+        <span class="pill pill-on">● Auto Trigger ON</span>
+        <span class="pill pill-blue">Next post in 24 min</span>
+        <div class="mini-stats">
+          <div class="mini"><b style="color:#7cc4ff">56</b><span>Published</span></div>
+          <div class="mini"><b style="color:#fbbf24">1</b><span>Queue</span></div>
+          <div class="mini"><b style="color:#4ade80">2</b><span>Drafts</span></div>
+        </div>
+        <div class="rowline"><span>✅ Latest post published</span><span class="tag tag-ok">Live</span></div>
+        <div class="rowline"><span>🖼️ Photos + SEO audit</span><span class="tag tag-ok">Passed</span></div>
+        <div class="rowline"><span>🌐 English mirror</span><span class="tag tag-ok">Ready</span></div>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="shot-bar"><span class="dot" style="background:#e5534b"></span>
+        <span class="dot" style="background:#F5B301"></span>
+        <span class="dot" style="background:#22c55e"></span>&nbsp; Settings · Indexing</div>
+      <div class="shot-body">
+        <h4>Search Engine Indexing</h4>
+        <div class="mini-stats">
+          <div class="mini"><b style="color:#38bdf8">56</b><span>✅ Submitted</span></div>
+          <div class="mini"><b style="color:#fbbf24">0</b><span>⏳ Pending</span></div>
+          <div class="mini"><b style="color:#4ade80">—</b><span>🎯 Indexed</span></div>
+        </div>
+        <div class="rowline"><span>#56 · latest post</span><span class="tag tag-wait">Not yet</span></div>
+        <div class="rowline"><span>#55 · previous post</span><span class="tag tag-wait">Not yet</span></div>
+        <div class="rowline"><span>Auto submit on publish</span><span class="tag tag-ok">ON</span></div>
+        <div class="rowline"><span>Auto retry + resubmit</span><span class="tag tag-ok">ON</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="stats">
     <div class="stat"><b>30–40 min</b>between posts</div>
     <div class="stat"><b>24/7</b>always running</div>
@@ -135,6 +205,12 @@
        end-to-end by this automation. Every post there was researched, written,
        illustrated, audited, published and index-submitted automatically.</p>
     <a class="btn btn-green" href="https://livetrendinfo.blogspot.com">Visit LiveTrendInfo →</a>
+  </div>
+  <div class="frame-wrap" style="margin-top:30px">
+    <div class="frame-bar"><span>🖥️ LiveTrendInfo — live preview</span>
+      <a href="https://livetrendinfo.blogspot.com" target="_blank" rel="noopener">Open full site ↗</a></div>
+    <iframe class="demo-frame" src="https://livetrendinfo.blogspot.com" loading="lazy"
+      title="LiveTrendInfo live demo" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
 
