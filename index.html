@@ -172,6 +172,13 @@ footer .small{font-size:13.5px;opacity:.8}
   .nav-links a:not(.btn-nav){display:none}
   iframe{height:540px}
 }
+@media(max-width:560px){
+  nav{padding:10px 14px}
+  .brand{font-size:15px;gap:9px}
+  .brand img{width:36px;height:36px}
+  .nav-links{gap:8px}
+  .btn-nav{padding:8px 14px;font-size:13.5px}
+}
 @media(max-width:520px){
   .mini-grid{grid-template-columns:repeat(3,1fr)}
   .hero-stats{gap:22px}
@@ -189,7 +196,8 @@ footer .small{font-size:13.5px;opacity:.8}
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#dashboard">Dashboard</a>
-    <a href="#demo">Live Demo</a>
+    <a class="btn btn-nav" href="https://livetrendinfo.blogspot.com"
+      style="background:rgba(255,255,255,.07);color:#fff!important;border:1.5px solid rgba(255,255,255,.4);box-shadow:none">▶ Demo Site</a>
     <a class="btn btn-nav" href="https://tayhidofficial.github.io/">Get Access</a>
   </div>
 </nav>
