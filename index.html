@@ -73,11 +73,12 @@ nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-con
 /* hero */
 .hero{max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,110px) 22px 70px;
   display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(0,201,138,.13);
-  border:1px solid rgba(46,230,168,.5);color:#2ee6a8;padding:8px 18px;border-radius:999px;
-  font-weight:800;font-size:13.5px;letter-spacing:.5px}
-.pulse{width:9px;height:9px;border-radius:50%;background:#2ee6a8;animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)}70%{box-shadow:0 0 0 11px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(229,57,53,.16);
+  border:1.5px solid rgba(255,82,82,.75);color:#ff6b6b;padding:8px 18px;border-radius:999px;
+  font-weight:900;font-size:13.5px;letter-spacing:.6px;
+  box-shadow:0 0 26px rgba(229,57,53,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.pulse{width:10px;height:10px;border-radius:50%;background:#ff2d2d;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,45,45,.65)}70%{box-shadow:0 0 0 12px rgba(255,45,45,0)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0)}}
 .hero h1{font-size:clamp(42px,6.6vw,74px);line-height:1.04;margin:24px 0 18px;letter-spacing:-1px}
 .grad{background:linear-gradient(92deg,#2ee6a8,#38bdf8 55%,#c084fc);
   -webkit-background-clip:text;background-clip:text;color:transparent}
