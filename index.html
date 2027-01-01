@@ -42,15 +42,33 @@ nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-con
 .nav-links{display:flex;gap:clamp(12px,3vw,30px);align-items:center;font-weight:700;font-size:15px}
 .nav-links a{color:#c7dcf5;transition:color .2s}
 .nav-links a:hover{color:#2ee6a8}
-.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:900;font-size:16px;
-  transition:transform .22s,box-shadow .22s;cursor:pointer}
-.btn:hover{transform:translateY(-3px) scale(1.02)}
-.btn-main{background:linear-gradient(135deg,#2ee6a8,#00a36c);color:#04120c;
-  box-shadow:0 14px 36px rgba(0,201,138,.42)}
-.btn-main:hover{box-shadow:0 20px 46px rgba(0,201,138,.6)}
-.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
-.btn-nav{padding:10px 22px;background:linear-gradient(135deg,#ffd34d,#f5b301);color:#3a2a00!important;
-  box-shadow:0 10px 26px rgba(245,179,1,.4)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 34px;
+  border-radius:16px;font-weight:800;font-size:16px;letter-spacing:.2px;overflow:hidden;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .25s;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-22deg);transition:left .55s ease}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.btn-main{background:linear-gradient(135deg,#34f5b1,#00c98a 55%,#009e6e);color:#03231a;
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 16px 40px rgba(0,201,138,.45),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-main:hover{box-shadow:0 24px 54px rgba(0,201,138,.62),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-ghost{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);
+  box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost:hover{border-color:#2ee6a8;color:#2ee6a8}
+.btn-nav{padding:11px 24px;border-radius:13px;font-size:14.5px;
+  background:linear-gradient(135deg,#ffe066,#f5b301 60%,#e09e00);color:#3a2a00!important;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 12px 30px rgba(245,179,1,.42),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn-nav:hover{box-shadow:0 18px 40px rgba(245,179,1,.58),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn-demo{background:linear-gradient(160deg,rgba(56,189,248,.22),rgba(31,111,235,.12));
+  color:#bfe3ff!important;border:1px solid rgba(56,189,248,.65);
+  box-shadow:0 12px 30px rgba(31,111,235,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-demo:hover{border-color:#38bdf8;color:#fff!important;
+  box-shadow:0 18px 40px rgba(56,189,248,.5),inset 0 1px 0 rgba(255,255,255,.3)}
 
 /* hero */
 .hero{max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,110px) 22px 70px;
@@ -196,8 +214,7 @@ footer .small{font-size:13.5px;opacity:.8}
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#dashboard">Dashboard</a>
-    <a class="btn btn-nav" href="https://livetrendinfo.blogspot.com"
-      style="background:rgba(255,255,255,.07);color:#fff!important;border:1.5px solid rgba(255,255,255,.4);box-shadow:none">▶ Demo Site</a>
+    <a class="btn btn-nav btn-demo" href="https://livetrendinfo.blogspot.com">▶ Demo Site</a>
     <a class="btn btn-nav" href="https://tayhidofficial.github.io/">Get Access</a>
   </div>
 </nav>
