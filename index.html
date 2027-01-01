@@ -12,145 +12,247 @@
 <meta property="og:url" content="https://tayhidofficial.github.io/blog-post-automation-showcase/">
 <meta property="og:image" content="https://blog-post-automation.livetrendinfo.workers.dev/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Blog Post Automation — Hands-Free Automatic Blogging">
-<meta name="twitter:description" content="Trend research, writing, photos, audit, publishing and search-engine indexing — fully automatic. Live demo: LiveTrendInfo.">
 <meta name="twitter:image" content="https://blog-post-automation.livetrendinfo.workers.dev/logo.png">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{--green:#006A4E;--dark:#004D38;--gold:#F5B301;--ink:#0b1f18}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:#f4fbf7;overflow-x:hidden}
-  .hero{position:relative;text-align:center;color:#fff;padding:90px 20px 130px;
-    background:linear-gradient(135deg,#004D38 0%,#006A4E 45%,#00a36c 100%)}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0,50 C240,95 480,5 720,45 C960,85 1200,15 1440,55 L1440,90 L0,90 Z' fill='%23f4fbf7'/%3E%3C/svg%3E") no-repeat bottom/100% 100%}
-  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
-    padding:7px 18px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.4px}
-  .hero h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:22px 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
-  .hero h1 .gold{color:var(--gold)}
-  .hero p{max-width:760px;margin:0 auto;font-size:clamp(16px,2.6vw,21px);line-height:1.6;opacity:.96}
-  .typing{margin:26px auto 4px;font-family:'Courier New',monospace;font-size:clamp(14px,2.4vw,19px);
-    color:#d8ffe9;min-height:26px;font-weight:700}
-  .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
-  .btn{display:inline-block;padding:15px 32px;border-radius:999px;font-weight:800;font-size:17px;
-    text-decoration:none;transition:transform .18s,box-shadow .18s}
-  .btn:hover{transform:translateY(-3px)}
-  .btn-gold{background:linear-gradient(135deg,#ffd34d,#F5B301);color:#3a2a00;box-shadow:0 10px 28px rgba(245,179,1,.45)}
-  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.7)}
-  section{max-width:1120px;margin:0 auto;padding:64px 20px 10px}
-  h2{text-align:center;font-size:clamp(27px,4.6vw,40px);margin-bottom:12px}
-  h2 .green{color:var(--green)}
-  .sub{text-align:center;color:#47665a;max-width:720px;margin:0 auto 38px;font-size:17px;line-height:1.6}
-  .flow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center;margin-bottom:14px}
-  .step{background:#fff;border:2px solid #cdeadd;color:var(--dark);font-weight:800;
-    padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,77,56,.08)}
-  .arrow{color:var(--green);font-weight:900;font-size:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .card{background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 12px 32px rgba(0,77,56,.10);
-    border-top:6px solid var(--green);transition:transform .18s}
-  .card:hover{transform:translateY(-5px)}
-  .card:nth-child(2){border-top-color:#F5B301}.card:nth-child(3){border-top-color:#1f6feb}
-  .card:nth-child(4){border-top-color:#e5534b}.card:nth-child(5){border-top-color:#8957e5}
-  .card:nth-child(6){border-top-color:#00a36c}.card:nth-child(7){border-top-color:#db61a2}
-  .card:nth-child(8){border-top-color:#f0883e}.card:nth-child(9){border-top-color:#39c5cf}
-  .icon{font-size:40px;margin-bottom:14px}
-  .card h3{font-size:20px;margin-bottom:9px}
-  .card p{color:#47665a;line-height:1.6;font-size:15.5px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
-  .stat{background:linear-gradient(150deg,#006A4E,#004D38);color:#fff;border-radius:20px;padding:32px 18px;
-    box-shadow:0 14px 34px rgba(0,77,56,.28)}
-  .stat:nth-child(2){background:linear-gradient(150deg,#b97e00,#F5B301)}
-  .stat:nth-child(3){background:linear-gradient(150deg,#1f6feb,#0b3d91)}
-  .stat:nth-child(4){background:linear-gradient(150deg,#8957e5,#5a2ea6)}
-  .stat b{display:block;font-size:40px;margin-bottom:6px}
-  .demo{background:linear-gradient(135deg,#e8fff3,#fff7dd);border:2px solid #bfe8d2;border-radius:26px;
-    text-align:center;padding:52px 26px;box-shadow:0 16px 40px rgba(0,77,56,.12)}
-  .demo h3{font-size:clamp(25px,4.4vw,38px);margin-bottom:12px}
-  .demo p{color:#47665a;max-width:680px;margin:0 auto 28px;line-height:1.65;font-size:17px}
-  .btn-green{background:linear-gradient(135deg,#00a36c,#006A4E);color:#fff;box-shadow:0 10px 28px rgba(0,106,78,.4)}
-  .access{text-align:center;padding-bottom:70px}
-  .access p{color:#47665a;font-size:17px;line-height:1.65;max-width:640px;margin:0 auto 28px}
-  footer{background:linear-gradient(135deg,#004D38,#006A4E);color:#dff5ea;text-align:center;padding:44px 20px}
-  footer a{color:var(--gold);font-weight:800;text-decoration:none}
-  footer .small{opacity:.75;font-size:13.5px;margin-top:10px}
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-  .shot{background:#0d2136;border-radius:18px;overflow:hidden;box-shadow:0 20px 46px rgba(0,40,30,.28);
-    border:1px solid #1d3d5c;color:#e6f2ff;text-align:left}
-  .shot-bar{background:#102a44;padding:11px 16px;display:flex;gap:7px;align-items:center;font-size:13px;color:#9fc3e8}
-  .dot{width:11px;height:11px;border-radius:50%}
-  .shot-body{padding:20px}
-  .shot h4{color:#fff;font-size:18px;margin-bottom:14px}
-  .pill{display:inline-block;padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:800;margin:0 6px 8px 0}
-  .pill-on{background:#14532d;color:#4ade80;border:1px solid #22c55e}
-  .pill-blue{background:#123a63;color:#7cc4ff;border:1px solid #2f6fb3}
-  .mini-stats{display:flex;gap:10px;margin:14px 0}
-  .mini{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-    border-radius:13px;padding:13px 8px;text-align:center}
-  .mini b{display:block;font-size:25px}
-  .mini span{font-size:12px;color:#b9d4ee;font-weight:700}
-  .rowline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;
-    border-bottom:1px solid rgba(255,255,255,.09);font-size:13.5px}
-  .tag{flex:none;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:800}
-  .tag-ok{background:#14532d;color:#4ade80;border:1px solid #22c55e}
-  .tag-wait{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.55)}
-  .frame-wrap{border-radius:22px;overflow:hidden;box-shadow:0 22px 52px rgba(0,40,30,.3);
-    border:3px solid #bfe8d2;background:#fff}
-  .frame-bar{background:linear-gradient(135deg,#006A4E,#004D38);color:#fff;padding:13px 18px;
-    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
-  .frame-bar a{color:#ffd34d;text-decoration:none}
-  iframe.demo-frame{width:100%;height:640px;border:0;display:block;background:#fff}
-  @media(max-width:640px){iframe.demo-frame{height:520px}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#060d1a;color:#e8f1ff;overflow-x:hidden}
+a{text-decoration:none}
+::selection{background:#00c98a;color:#04120c}
+
+/* animated background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 500px at 85% -5%,rgba(0,201,138,.28),transparent 60%),
+  radial-gradient(800px 480px at -10% 30%,rgba(31,111,235,.25),transparent 60%),
+  radial-gradient(700px 500px at 60% 110%,rgba(137,87,229,.22),transparent 60%),#060d1a}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 14s ease-in-out infinite}
+.orb1{width:340px;height:340px;background:#00c98a;top:-90px;right:6%}
+.orb2{width:280px;height:280px;background:#1f6feb;top:38%;left:-110px;animation-delay:-5s}
+.orb3{width:260px;height:260px;background:#8957e5;bottom:-90px;right:22%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-42px)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:13px clamp(16px,4vw,44px);background:rgba(6,13,26,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.09)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:900;font-size:18px}
+.brand img{width:42px;height:42px;border-radius:12px;background:#fff;padding:4px;
+  box-shadow:0 8px 24px rgba(0,201,138,.45);transition:transform .3s}
+.brand:hover img{transform:rotate(-6deg) scale(1.07)}
+.nav-links{display:flex;gap:clamp(12px,3vw,30px);align-items:center;font-weight:700;font-size:15px}
+.nav-links a{color:#c7dcf5;transition:color .2s}
+.nav-links a:hover{color:#2ee6a8}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:900;font-size:16px;
+  transition:transform .22s,box-shadow .22s;cursor:pointer}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn-main{background:linear-gradient(135deg,#2ee6a8,#00a36c);color:#04120c;
+  box-shadow:0 14px 36px rgba(0,201,138,.42)}
+.btn-main:hover{box-shadow:0 20px 46px rgba(0,201,138,.6)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-nav{padding:10px 22px;background:linear-gradient(135deg,#ffd34d,#f5b301);color:#3a2a00!important;
+  box-shadow:0 10px 26px rgba(245,179,1,.4)}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,110px) 22px 70px;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(0,201,138,.13);
+  border:1px solid rgba(46,230,168,.5);color:#2ee6a8;padding:8px 18px;border-radius:999px;
+  font-weight:800;font-size:13.5px;letter-spacing:.5px}
+.pulse{width:9px;height:9px;border-radius:50%;background:#2ee6a8;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)}70%{box-shadow:0 0 0 11px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+.hero h1{font-size:clamp(42px,6.6vw,74px);line-height:1.04;margin:24px 0 18px;letter-spacing:-1px}
+.grad{background:linear-gradient(92deg,#2ee6a8,#38bdf8 55%,#c084fc);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16.5px,2.3vw,20px);line-height:1.65;color:#b9cfe8;max-width:580px}
+.typing{margin:24px 0 6px;font-family:'Courier New',monospace;font-weight:700;color:#2ee6a8;
+  font-size:clamp(14px,2.2vw,18px);min-height:25px}
+.cta{display:flex;gap:15px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.hero-stats div b{display:block;font-size:29px;color:#fff}
+.hero-stats div span{font-size:13.5px;color:#8fb0d4;font-weight:700}
+
+/* dashboard mock */
+.mock{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:22px;
+  box-shadow:0 34px 80px rgba(0,0,0,.5);backdrop-filter:blur(12px);
+  transform:perspective(1100px) rotateY(-5deg) rotateX(2deg);transition:transform .45s}
+.mock:hover{transform:perspective(1100px) rotateY(0) rotateX(0)}
+.mock-bar{display:flex;gap:7px;align-items:center;color:#8fb0d4;font-size:13px;margin-bottom:18px}
+.dot{width:11px;height:11px;border-radius:50%}
+.mock h3{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:11px}
+.mock h3 img{width:34px;height:34px;border-radius:10px;background:#fff;padding:3px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:900;margin:0 6px 9px 0}
+.chip-on{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.6)}
+.chip-blue{background:rgba(56,189,248,.14);color:#7cc4ff;border:1px solid rgba(56,189,248,.55)}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:13px 0 6px}
+.mini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:15px;padding:15px 6px;text-align:center;transition:transform .25s}
+.mini:hover{transform:translateY(-4px)}
+.mini b{display:block;font-size:27px}
+.mini span{font-size:12px;color:#9fc3e8;font-weight:800}
+.rowline{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;
+  border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:#d5e6fa}
+.tag{flex:none;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.tag-ok{background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.6)}
+.tag-wait{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.55)}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:16px}
+.progress i{display:block;height:100%;width:72%;border-radius:99px;
+  background:linear-gradient(90deg,#00c98a,#38bdf8);animation:bar 3.2s ease-in-out infinite alternate}
+@keyframes bar{from{width:58%}to{width:88%}}
+
+/* sections */
+section{max-width:1180px;margin:0 auto;padding:74px 22px 16px}
+.kicker{text-align:center;color:#2ee6a8;font-weight:900;letter-spacing:2.5px;font-size:13px;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(30px,4.8vw,46px);margin:12px 0 14px;letter-spacing:-.5px}
+.sub{text-align:center;color:#9fc3e8;max-width:720px;margin:0 auto 44px;font-size:17px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:13px}
+.flow div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+  border-radius:17px;padding:20px 8px;text-align:center;font-weight:900;font-size:14.5px;
+  transition:transform .25s,border-color .25s,background .25s}
+.flow div:hover{transform:translateY(-6px);border-color:#2ee6a8;background:rgba(0,201,138,.1)}
+.flow span{display:block;font-size:29px;margin-bottom:9px}
+
+/* feature grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:21px}
+.card{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:30px 26px;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#00c98a,#38bdf8)}
+.card:nth-child(2)::before{background:linear-gradient(90deg,#f5b301,#f0883e)}
+.card:nth-child(3)::before{background:linear-gradient(90deg,#1f6feb,#38bdf8)}
+.card:nth-child(4)::before{background:linear-gradient(90deg,#8957e5,#db61a2)}
+.card:nth-child(5)::before{background:linear-gradient(90deg,#e5534b,#f0883e)}
+.card:nth-child(6)::before{background:linear-gradient(90deg,#00c98a,#2ee6a8)}
+.card:nth-child(7)::before{background:linear-gradient(90deg,#39c5cf,#1f6feb)}
+.card:nth-child(8)::before{background:linear-gradient(90deg,#db61a2,#8957e5)}
+.card:nth-child(9)::before{background:linear-gradient(90deg,#f0883e,#f5b301)}
+.card:hover{transform:translateY(-8px);border-color:rgba(46,230,168,.65);
+  box-shadow:0 24px 52px rgba(0,0,0,.45)}
+.icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:31px;
+  background:rgba(0,201,138,.13);border:1px solid rgba(46,230,168,.35);margin-bottom:18px;
+  transition:transform .3s}
+.card:hover .icon{transform:scale(1.12) rotate(-5deg)}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:#a9c3e0;line-height:1.65;font-size:15.5px}
+
+/* demo embed */
+.frame-wrap{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 34px 84px rgba(0,0,0,.55);background:#fff}
+.frame-bar{background:linear-gradient(90deg,#004d38,#006a4e);color:#fff;padding:14px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:900}
+.frame-bar a{color:#ffd34d}
+iframe{width:100%;height:660px;border:0;display:block;background:#fff}
+
+/* steps + access */
+.step-num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:23px;
+  font-weight:900;color:#04120c;background:linear-gradient(135deg,#2ee6a8,#38bdf8);margin-bottom:17px}
+.access{margin:74px auto 0;max-width:1180px;padding:0 22px 84px}
+.access-box{text-align:center;border-radius:28px;padding:60px 26px;
+  background:linear-gradient(135deg,rgba(0,201,138,.18),rgba(31,111,235,.16),rgba(137,87,229,.18));
+  border:1px solid rgba(46,230,168,.4);box-shadow:0 30px 76px rgba(0,0,0,.45)}
+.access-box img{width:84px;height:84px;border-radius:22px;background:#fff;padding:8px;
+  box-shadow:0 16px 40px rgba(0,0,0,.4);margin-bottom:20px}
+.access-box h2{margin-top:0}
+.access-box p{color:#b9cfe8;max-width:620px;margin:0 auto 30px;line-height:1.65;font-size:17px}
+
+footer{border-top:1px solid rgba(255,255,255,.1);padding:42px 22px;text-align:center;color:#8fb0d4}
+footer a{color:#2ee6a8;font-weight:800}
+footer .links{margin:14px 0;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+footer .small{font-size:13.5px;opacity:.8}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:52px}
+  .hero p{margin:0 auto}.cta,.hero-stats{justify-content:center}
+  .mock{transform:none}
+  .nav-links a:not(.btn-nav){display:none}
+  iframe{height:540px}
+}
+@media(max-width:520px){
+  .mini-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-stats{gap:22px}
+  .btn{padding:13px 24px;font-size:15px}
+}
 </style>
 </head>
 <body>
+<div class="bg"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 
-<nav style="position:sticky;top:0;z-index:50;background:rgba(0,61,45,.94);backdrop-filter:blur(8px);
-  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;color:#fff">
-  <span style="display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px">
-    <img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt="logo"
-      width="40" height="40" style="border-radius:11px;background:#fff;padding:4px">
-    Blog Post Automation</span>
-  <span style="display:flex;gap:18px;align-items:center;font-weight:700;font-size:15px">
-    <a href="#features" style="color:#dff5ea;text-decoration:none">Features</a>
-    <a href="#demo" style="color:#dff5ea;text-decoration:none">Live Demo</a>
-    <a href="https://tayhidofficial.github.io/"
-      style="background:linear-gradient(135deg,#ffd34d,#F5B301);color:#3a2a00;padding:9px 20px;
-      border-radius:999px;text-decoration:none;font-weight:900">Get Access</a>
-  </span>
+<nav>
+  <a class="brand" href="#">
+    <img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt="Blog Post Automation logo">
+    Blog Post Automation</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#demo">Live Demo</a>
+    <a class="btn btn-nav" href="https://tayhidofficial.github.io/">Get Access</a>
+  </div>
 </nav>
 
 <header class="hero">
-  <img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt="Blog Post Automation logo" width="118" height="118"
-    style="border-radius:28px;background:#fff;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.35);margin-bottom:20px">
-  <br>
-  <span class="badge">🟢 RUNNING LIVE · 24/7 AUTOMATION</span>
-  <h1>Blog Post<br><span class="gold">Automation</span></h1>
-  <p>Research, writing, photos, quality audit, publishing and search-engine
-     indexing — a complete blogging system that runs itself, hands-free.</p>
-  <div class="typing" id="typing"></div>
-  <div class="cta">
-    <a class="btn btn-gold" href="#demo">▶ See Live Demo</a>
-    <a class="btn btn-ghost" href="https://tayhidofficial.github.io/">📩 Get Access</a>
+  <div>
+    <span class="pill"><span class="pulse"></span> RUNNING LIVE · 24/7 AUTOMATION</span>
+    <h1>Your blog,<br><span class="grad">posting itself.</span></h1>
+    <p>Trend research, original writing, relevant photos, quality audit,
+       scheduled publishing and search-engine indexing — one system that
+       runs your Blogger website completely hands-free.</p>
+    <div class="typing" id="typing"></div>
+    <div class="cta">
+      <a class="btn btn-main" href="#demo">▶ See Live Demo</a>
+      <a class="btn btn-ghost" href="https://tayhidofficial.github.io/">📩 Get Access</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>30–40<span style="color:#2ee6a8"> min</span></b><span>between posts</span></div>
+      <div><b>24/7</b><span>always running</span></div>
+      <div><b>2</b><span>languages, mirrored</span></div>
+      <div><b>100%</b><span>hands-free</span></div>
+    </div>
+  </div>
+
+  <div class="mock" id="dashboard">
+    <div class="mock-bar">
+      <span class="dot" style="background:#e5534b"></span>
+      <span class="dot" style="background:#f5b301"></span>
+      <span class="dot" style="background:#22c55e"></span>
+      &nbsp;Blog Post Automation · Dashboard</div>
+    <h3><img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt=""> LiveTrendInfo</h3>
+    <span class="chip chip-on">● Auto Post ON</span>
+    <span class="chip chip-on">● Auto Trigger ON</span>
+    <span class="chip chip-blue">Next post in 24 min</span>
+    <div class="mini-grid">
+      <div class="mini"><b style="color:#38bdf8">56</b><span>Published</span></div>
+      <div class="mini"><b style="color:#fbbf24">1</b><span>Queue</span></div>
+      <div class="mini"><b style="color:#4ade80">41</b><span>Indexed</span></div>
+    </div>
+    <div class="rowline"><span>✅ Latest post published</span><span class="tag tag-ok">Live</span></div>
+    <div class="rowline"><span>🖼️ Photos + SEO audit</span><span class="tag tag-ok">Passed</span></div>
+    <div class="rowline"><span>🌐 English mirror</span><span class="tag tag-ok">Ready</span></div>
+    <div class="rowline"><span>🔍 Indexing submit</span><span class="tag tag-ok">Auto</span></div>
+    <div class="progress"><i></i></div>
   </div>
 </header>
 
-<section>
-  <h2>How it <span class="green">works</span></h2>
-  <p class="sub">One automatic pipeline, from trending topic to indexed post.</p>
+<section class="reveal">
+  <div class="kicker">The Pipeline</div>
+  <h2>Topic to indexed post, <span class="grad">automatically</span></h2>
+  <p class="sub">Nine stages run on their own for every single post.</p>
   <div class="flow">
-    <span class="step">🔎 Trend</span><span class="arrow">→</span>
-    <span class="step">🚫 Filter</span><span class="arrow">→</span>
-    <span class="step">✍️ Writing</span><span class="arrow">→</span>
-    <span class="step">🖼️ Photos</span><span class="arrow">→</span>
-    <span class="step">🌐 Mirror</span><span class="arrow">→</span>
-    <span class="step">🎯 SEO</span><span class="arrow">→</span>
-    <span class="step">🛡️ Audit</span><span class="arrow">→</span>
-    <span class="step">📤 Publish</span><span class="arrow">→</span>
-    <span class="step">🔍 Indexing</span>
+    <div><span>🔎</span>Trend</div><div><span>🛡️</span>Filter</div>
+    <div><span>✍️</span>Writing</div><div><span>🖼️</span>Photos</div>
+    <div><span>🌐</span>Mirror</div><div><span>🎯</span>SEO</div>
+    <div><span>✅</span>Audit</div><div><span>📤</span>Publish</div>
+    <div><span>🔍</span>Indexing</div>
   </div>
 </section>
 
-<section id="features">
-  <h2>Everything, <span class="green">automatic</span></h2>
+<section id="features" class="reveal">
+  <div class="kicker">Features</div>
+  <h2>Everything, <span class="grad">automatic</span></h2>
   <p class="sub">Connect a Blogger website, switch auto-post on — the system does the rest.</p>
   <div class="grid">
     <div class="card"><div class="icon">🔎</div><h3>Trend Research</h3>
@@ -174,97 +276,51 @@
   </div>
 </section>
 
-<section>
-  <h2>Inside the <span class="green">dashboard</span></h2>
-  <p class="sub">One panel to watch the whole system — posts, queue and indexing, live.</p>
-  <div class="shots">
-    <div class="shot">
-      <div class="shot-bar"><span class="dot" style="background:#e5534b"></span>
-        <span class="dot" style="background:#F5B301"></span>
-        <span class="dot" style="background:#22c55e"></span>&nbsp; Blog Post Automation · Home</div>
-      <div class="shot-body">
-        <h4>LiveTrendInfo — Dashboard</h4>
-        <span class="pill pill-on">● Auto Post ON</span>
-        <span class="pill pill-on">● Auto Trigger ON</span>
-        <span class="pill pill-blue">Next post in 24 min</span>
-        <div class="mini-stats">
-          <div class="mini"><b style="color:#7cc4ff">56</b><span>Published</span></div>
-          <div class="mini"><b style="color:#fbbf24">1</b><span>Queue</span></div>
-          <div class="mini"><b style="color:#4ade80">2</b><span>Drafts</span></div>
-        </div>
-        <div class="rowline"><span>✅ Latest post published</span><span class="tag tag-ok">Live</span></div>
-        <div class="rowline"><span>🖼️ Photos + SEO audit</span><span class="tag tag-ok">Passed</span></div>
-        <div class="rowline"><span>🌐 English mirror</span><span class="tag tag-ok">Ready</span></div>
-      </div>
-    </div>
-    <div class="shot">
-      <div class="shot-bar"><span class="dot" style="background:#e5534b"></span>
-        <span class="dot" style="background:#F5B301"></span>
-        <span class="dot" style="background:#22c55e"></span>&nbsp; Settings · Indexing</div>
-      <div class="shot-body">
-        <h4>Search Engine Indexing</h4>
-        <div class="mini-stats">
-          <div class="mini"><b style="color:#38bdf8">56</b><span>✅ Submitted</span></div>
-          <div class="mini"><b style="color:#fbbf24">0</b><span>⏳ Pending</span></div>
-          <div class="mini"><b style="color:#4ade80">41</b><span>🎯 Indexed</span></div>
-        </div>
-        <div class="rowline"><span>#56 · latest post</span><span class="tag tag-wait">Not yet</span></div>
-        <div class="rowline"><span>#55 · previous post</span><span class="tag tag-ok">Indexed</span></div>
-        <div class="rowline"><span>Auto submit on publish</span><span class="tag tag-ok">ON</span></div>
-        <div class="rowline"><span>Auto retry + resubmit</span><span class="tag tag-ok">ON</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="stats">
-    <div class="stat"><b>30–40 min</b>between posts</div>
-    <div class="stat"><b>24/7</b>always running</div>
-    <div class="stat"><b>2 languages</b>Bangla + English</div>
-    <div class="stat"><b>100%</b>hands-free</div>
-  </div>
-</section>
-
-<section id="demo">
-  <div class="demo">
-    <h3>🖥️ Live Demo — LiveTrendInfo</h3>
-    <p>A mixed-topic informative news portal in Bangla and English, powered
-       end-to-end by this automation. Every post there was researched, written,
-       illustrated, audited, published and index-submitted automatically.</p>
-    <a class="btn btn-green" href="https://livetrendinfo.blogspot.com">Visit LiveTrendInfo →</a>
-  </div>
-  <div class="frame-wrap" style="margin-top:30px">
+<section id="demo" class="reveal">
+  <div class="kicker">Live Demo</div>
+  <h2>Powered by this system: <span class="grad">LiveTrendInfo</span></h2>
+  <p class="sub">A mixed-topic news portal in Bangla and English. Every post below was
+     researched, written, illustrated, audited, published and index-submitted automatically.</p>
+  <div class="frame-wrap">
     <div class="frame-bar"><span>🖥️ LiveTrendInfo — live preview</span>
       <a href="https://livetrendinfo.blogspot.com" target="_blank" rel="noopener">Open full site ↗</a></div>
-    <iframe class="demo-frame" src="https://livetrendinfo.blogspot.com" loading="lazy"
+    <iframe src="https://livetrendinfo.blogspot.com" loading="lazy"
       title="LiveTrendInfo live demo" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
 
-<section>
-  <h2>How to <span class="green">get access</span></h2>
-  <p class="sub">Three simple steps and your website starts posting itself.</p>
+<section class="reveal">
+  <div class="kicker">Get Started</div>
+  <h2>Access in <span class="grad">three steps</span></h2>
+  <p class="sub">Simple setup, then your website starts posting itself.</p>
   <div class="grid">
-    <div class="card"><div class="icon">1️⃣</div><h3>Contact</h3>
+    <div class="card"><div class="step-num">1</div><h3>Contact</h3>
       <p>Message the developer through the portfolio site and share your email.</p></div>
-    <div class="card"><div class="icon">2️⃣</div><h3>Get your account</h3>
+    <div class="card"><div class="step-num">2</div><h3>Get your account</h3>
       <p>Your personal account is created — your data stays fully separate and private.</p></div>
-    <div class="card"><div class="icon">3️⃣</div><h3>Connect &amp; switch on</h3>
-      <p>Connect your Blogger website and API keys, switch auto-post on. Done — posts start flowing.</p></div>
+    <div class="card"><div class="step-num">3</div><h3>Connect &amp; switch on</h3>
+      <p>Connect your Blogger website and API keys, switch auto-post on. Posts start flowing.</p></div>
   </div>
 </section>
 
-<section class="access">
-  <h2>Want it for <span class="green">your website?</span></h2>
-  <p>Access to the automation is available on request. Contact the developer
-     through the portfolio site.</p>
-  <a class="btn btn-gold" href="https://tayhidofficial.github.io/">📩 Contact Developer</a>
-</section>
+<div class="access reveal">
+  <div class="access-box">
+    <img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt="Blog Post Automation logo">
+    <h2>Want it for <span class="grad">your website?</span></h2>
+    <p>Access to the automation is available on request.
+       Contact the developer through the portfolio site.</p>
+    <a class="btn btn-main" href="https://tayhidofficial.github.io/">📩 Contact Developer</a>
+  </div>
+</div>
 
 <footer>
   <div>Built by <a href="https://tayhidofficial.github.io/">Md Tayhid Hasan</a></div>
-  <div style="margin:14px 0"><a href="#features">Features</a> · <a href="#demo">Live Demo</a> · <a href="https://livetrendinfo.blogspot.com">LiveTrendInfo</a> · <a href="https://tayhidofficial.github.io/">Portfolio</a></div><div class="small">© 2027 Md Tayhid Hasan · Showcase page — the production system source code is private.</div>
+  <div class="links">
+    <a href="#features">Features</a><a href="#demo">Live Demo</a>
+    <a href="https://livetrendinfo.blogspot.com">LiveTrendInfo</a>
+    <a href="https://tayhidofficial.github.io/">Portfolio</a>
+  </div>
+  <div class="small">© 2027 Md Tayhid Hasan · Showcase page — the production system source code is private.</div>
 </footer>
 
 <script>
@@ -284,6 +340,10 @@ function tick(){
   setTimeout(tick,del?26:58);
 }
 tick();
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
