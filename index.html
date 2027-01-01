@@ -94,6 +94,21 @@
 </head>
 <body>
 
+<nav style="position:sticky;top:0;z-index:50;background:rgba(0,61,45,.94);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;color:#fff">
+  <span style="display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px">
+    <img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt="logo"
+      width="40" height="40" style="border-radius:11px;background:#fff;padding:4px">
+    Blog Post Automation</span>
+  <span style="display:flex;gap:18px;align-items:center;font-weight:700;font-size:15px">
+    <a href="#features" style="color:#dff5ea;text-decoration:none">Features</a>
+    <a href="#demo" style="color:#dff5ea;text-decoration:none">Live Demo</a>
+    <a href="https://tayhidofficial.github.io/"
+      style="background:linear-gradient(135deg,#ffd34d,#F5B301);color:#3a2a00;padding:9px 20px;
+      border-radius:999px;text-decoration:none;font-weight:900">Get Access</a>
+  </span>
+</nav>
+
 <header class="hero">
   <img src="https://blog-post-automation.livetrendinfo.workers.dev/logo.png" alt="Blog Post Automation logo" width="118" height="118"
     style="border-radius:28px;background:#fff;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.35);margin-bottom:20px">
@@ -104,7 +119,7 @@
      indexing — a complete blogging system that runs itself, hands-free.</p>
   <div class="typing" id="typing"></div>
   <div class="cta">
-    <a class="btn btn-gold" href="https://livetrendinfo.blogspot.com">▶ See Live Demo</a>
+    <a class="btn btn-gold" href="#demo">▶ See Live Demo</a>
     <a class="btn btn-ghost" href="https://tayhidofficial.github.io/">📩 Get Access</a>
   </div>
 </header>
@@ -125,7 +140,7 @@
   </div>
 </section>
 
-<section>
+<section id="features">
   <h2>Everything, <span class="green">automatic</span></h2>
   <p class="sub">Connect a Blogger website, switch auto-post on — the system does the rest.</p>
   <div class="grid">
@@ -182,10 +197,10 @@
         <div class="mini-stats">
           <div class="mini"><b style="color:#38bdf8">56</b><span>✅ Submitted</span></div>
           <div class="mini"><b style="color:#fbbf24">0</b><span>⏳ Pending</span></div>
-          <div class="mini"><b style="color:#4ade80">—</b><span>🎯 Indexed</span></div>
+          <div class="mini"><b style="color:#4ade80">41</b><span>🎯 Indexed</span></div>
         </div>
         <div class="rowline"><span>#56 · latest post</span><span class="tag tag-wait">Not yet</span></div>
-        <div class="rowline"><span>#55 · previous post</span><span class="tag tag-wait">Not yet</span></div>
+        <div class="rowline"><span>#55 · previous post</span><span class="tag tag-ok">Indexed</span></div>
         <div class="rowline"><span>Auto submit on publish</span><span class="tag tag-ok">ON</span></div>
         <div class="rowline"><span>Auto retry + resubmit</span><span class="tag tag-ok">ON</span></div>
       </div>
@@ -202,7 +217,7 @@
   </div>
 </section>
 
-<section>
+<section id="demo">
   <div class="demo">
     <h3>🖥️ Live Demo — LiveTrendInfo</h3>
     <p>A mixed-topic informative news portal in Bangla and English, powered
@@ -218,6 +233,19 @@
   </div>
 </section>
 
+<section>
+  <h2>How to <span class="green">get access</span></h2>
+  <p class="sub">Three simple steps and your website starts posting itself.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">1️⃣</div><h3>Contact</h3>
+      <p>Message the developer through the portfolio site and share your email.</p></div>
+    <div class="card"><div class="icon">2️⃣</div><h3>Get your account</h3>
+      <p>Your personal account is created — your data stays fully separate and private.</p></div>
+    <div class="card"><div class="icon">3️⃣</div><h3>Connect &amp; switch on</h3>
+      <p>Connect your Blogger website and API keys, switch auto-post on. Done — posts start flowing.</p></div>
+  </div>
+</section>
+
 <section class="access">
   <h2>Want it for <span class="green">your website?</span></h2>
   <p>Access to the automation is available on request. Contact the developer
@@ -227,7 +255,7 @@
 
 <footer>
   <div>Built by <a href="https://tayhidofficial.github.io/">Md Tayhid Hasan</a></div>
-  <div class="small">Showcase page — the production system source code is private.</div>
+  <div style="margin:14px 0"><a href="#features">Features</a> · <a href="#demo">Live Demo</a> · <a href="https://livetrendinfo.blogspot.com">LiveTrendInfo</a> · <a href="https://tayhidofficial.github.io/">Portfolio</a></div><div class="small">© 2027 Md Tayhid Hasan · Showcase page — the production system source code is private.</div>
 </footer>
 
 <script>
